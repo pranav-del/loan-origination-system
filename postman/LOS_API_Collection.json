@@ -1,0 +1,218 @@
+{
+  "info": {
+    "name": "Loan Origination System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Loans",
+      "item": [
+        {
+          "name": "Submit Loan - Success (Personal)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/loans" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Rahul Mehta\",\n  \"customerPhone\": \"+919876543210\",\n  \"loanAmount\": 150000,\n  \"loanType\": \"PERSONAL\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit Loan - High Value (triggers UNDER_REVIEW)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/loans" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Priya Singh\",\n  \"customerPhone\": \"+919123456789\",\n  \"loanAmount\": 750000,\n  \"loanType\": \"HOME\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit Loan - Business (triggers UNDER_REVIEW)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/loans" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Amit Sharma\",\n  \"customerPhone\": \"+918765432109\",\n  \"loanAmount\": 200000,\n  \"loanType\": \"BUSINESS\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit Loan - Validation Error (missing name)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/loans" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerPhone\": \"+919876543210\",\n  \"loanAmount\": 50000,\n  \"loanType\": \"AUTO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit Loan - Validation Error (low amount)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/loans" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Test\",\n  \"customerPhone\": \"+919876543210\",\n  \"loanAmount\": 500,\n  \"loanType\": \"PERSONAL\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit Loan - Validation Error (bad phone)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/loans" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Test\",\n  \"customerPhone\": \"abc\",\n  \"loanAmount\": 50000,\n  \"loanType\": \"PERSONAL\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Loans by Status - APPLIED",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/loans?status=APPLIED&page=0&size=10" }
+          }
+        },
+        {
+          "name": "Get Loans by Status - UNDER_REVIEW",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/loans?status=UNDER_REVIEW&page=0&size=10" }
+          }
+        },
+        {
+          "name": "Get Loans by Status - Invalid Status",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/loans?status=INVALID&page=0&size=10" }
+          }
+        },
+        {
+          "name": "Get Status Counts",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/loans/status-count" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Decisions",
+      "item": [
+        {
+          "name": "Agent Approves Loan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/agents/2/loans/REPLACE_WITH_LOAN_ID/decision" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Agent Rejects Loan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/agents/3/loans/REPLACE_WITH_LOAN_ID/decision" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"REJECT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Decision - Invalid (bad decision value)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/agents/2/loans/REPLACE_WITH_LOAN_ID/decision" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"MAYBE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Decision - Loan Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/agents/2/loans/non-existent-id/decision" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Decision - Wrong Agent",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/agents/999/loans/REPLACE_WITH_LOAN_ID/decision" },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Top 3 Customers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/customers/top" }
+          }
+        }
+      ]
+    }
+  ]
+}
